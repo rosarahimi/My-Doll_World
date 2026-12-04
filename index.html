@@ -1,0 +1,88 @@
+<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>My Doll World · جزیرهٔ ستاره‌ها</title>
+<style>
+:root{color-scheme:dark;--ink:#fff4ff;--muted:#dfcceb;--pink:#f6a4e0;--line:#ffffff35;--panel:#221745ee}*{box-sizing:border-box}body{margin:0;min-height:100svh;color:var(--ink);font:1rem/1.65 system-ui,sans-serif;background:radial-gradient(ellipse at 18% 0,#5d2866,transparent 42%),radial-gradient(ellipse at 88% 28%,#23447a,transparent 48%),#130e2d}main{max-width:54rem;margin:auto;padding:clamp(1rem,4vw,2.5rem)}header{display:flex;align-items:center;justify-content:space-between;gap:.6rem}h1,h2,p{margin:.35em 0}h1{font-size:clamp(1.55rem,5vw,2.75rem);line-height:1.15;letter-spacing:-.04em}small,.muted{color:var(--muted)}section{margin:1rem 0}button,input{font:inherit}button{min-height:2.9rem;background:#3f2b65;color:var(--ink);border:1px solid var(--line);border-radius:.9rem;padding:.48rem .85rem;cursor:pointer;touch-action:manipulation}button:hover{border-color:#fff9}button:disabled{opacity:.65;cursor:default}button:focus-visible,input:focus-visible{outline:3px solid #fcde8f;outline-offset:3px}.main{background:var(--pink);color:#28133d;font-weight:800}.panel{background:var(--panel);border:1px solid var(--line);border-radius:1.35rem;padding:clamp(.9rem,3vw,1.5rem);box-shadow:0 1.4rem 4rem #100a2e88}.hero{min-height:10rem;display:grid;align-content:end;padding:1.15rem;border-radius:1rem;position:relative;overflow:hidden;background:radial-gradient(circle at 19% 30%,#ffecad 0 8%,#fff2a44a 9% 12%,transparent 13%),linear-gradient(155deg,#984e97,#533784 54%,#224572)}.hero:before{content:'✦   ·      ✧         ✷';position:absolute;left:1rem;top:1rem;color:#fff3cc;font-size:1.5rem;letter-spacing:.65rem}.hero h2{position:relative;font-size:clamp(1.7rem,5vw,2.5rem);text-shadow:0 .14rem .5rem #231439}.row,.choices,.scores{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}.choices button[aria-pressed=true]{outline:2px solid var(--pink);background:#613d7d}.choices .pet{font-size:1.55rem}.choices{margin:.5rem 0 1rem}.join{margin-top:.65rem}.join input{min-height:2.9rem;width:min(100%,12rem);border:1px solid var(--line);padding:.4rem .7rem;border-radius:.8rem;background:#140d2b;color:white;text-transform:uppercase;text-align:center}.scores{justify-content:space-between;gap:.3rem}.score{border-radius:2rem;padding:.35rem .75rem;background:#3d2b59;border:1px solid var(--line)}.score b{font-variant-numeric:tabular-nums}.arena{position:relative;direction:ltr;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(.35rem,2vw,1rem);padding:clamp(.5rem,2vw,1.15rem);margin:1rem 0;border-radius:1rem;background:radial-gradient(ellipse at top,#72589c,#214d64 65%,#1a2f56);border:1px solid var(--line)}.tile{position:relative;min-height:clamp(4.15rem,12vw,6.8rem);padding:.35rem;background:linear-gradient(160deg,#5b426f,#2f3c6b);font-size:clamp(1.15rem,5vw,1.8rem);font-weight:800;box-shadow:inset 0 -4px #1a17436b}.tile span{display:block;color:#ffe9a1;font-size:.8em}.tile.win{background:#1d6b53;outline:2px solid #baf7bb}.tile.miss{outline:2px solid #ffafac}.tile:active{transform:translateY(2px)}.players{display:flex;flex-wrap:wrap;gap:.45rem;list-style:none;padding:0}.players li{border-radius:2rem;background:#3d2b59;padding:.21rem .65rem}.notice{min-height:1.75em}.question{text-align:center;font-size:clamp(1.7rem,6vw,2.9rem);line-height:1.1;margin:.5em 0;font-weight:850;letter-spacing:.05em;color:#fff2be}.sub{text-align:center}.hint{margin:.6rem 0;color:#fbe4a5}.code{font-family:ui-monospace,monospace;letter-spacing:.1em;color:#ffdc9a}footer{color:var(--muted);font-size:.88rem} [hidden]{display:none!important}
+</style>
+<script defer src="https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js"></script>
+</head><body><main>
+<header><div><small>بازی فکری فانتزی</small><h1 lang="en" dir="ltr">My Doll World</h1></div><span aria-hidden="true" style="font-size:2rem">🌙</span></header>
+<section id="lobby" class="panel">
+<div class="hero"><h2>جزیرهٔ ستاره‌ها</h2><p>جواب ضرب رو بین ستاره‌ها پیدا کن!</p></div>
+<h2>شخصیت و تیم تو</h2><div id="pets" class="choices" role="group" aria-label="شخصیت"></div><div id="teams" class="choices" role="group" aria-label="تیم"></div>
+<div class="row"><button id="host" class="main">ساخت اتاق دوستان</button><button id="solo">تمرین تنهایی</button></div>
+<form class="row join" id="join"><input id="code" dir="ltr" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="کد اتاق" aria-label="کد اتاق"><button id="joinBtn" type="submit">ورود به اتاق</button></form>
+<p id="lobbyNotice" class="notice hint" role="status"></p><small>بدون حساب و چت. کد اتاقت رو فقط به دوستات بده.</small>
+</section>
+<section id="play" class="panel" hidden>
+<div class="scores"><span class="score">☀️ خورشید <b id="sun">۰</b></span><span class="score">🌷 لاله <b id="tulip">۰</b></span><button id="leave">خروج</button></div>
+<div id="shareBar" class="row join" hidden><span>کد اتاق: <b class="code" id="room" dir="ltr"></b></span><button id="copy">کپی لینک دعوت</button><input id="shareURL" dir="ltr" readonly hidden aria-label="لینک دعوت"></div>
+<ul id="players" class="players" aria-label="بازیکن‌ها"></ul>
+<div id="waiting" hidden><h2>دوستات رو دعوت کن!</h2><p>وقتی آماده شدید، میزبان بازی رو شروع می‌کنه. صفحهٔ میزبان باید باز بمونه.</p><button id="start" class="main">شروع شکار ستاره‌ها</button></div>
+<div id="game" hidden><p id="round" class="sub muted"></p><div id="question" class="question" dir="ltr"></div><p id="instruction" class="sub">روی ستارهٔ جواب درست بزن.</p><div id="tiles" class="arena" aria-label="ستاره‌های جواب"></div></div>
+<div id="ending" hidden><h2 id="result"></h2><button id="again" class="main">دوباره بازی کنیم</button></div>
+<p id="notice" class="notice hint" role="status"></p>
+</section>
+<footer>برای بازی آنلاین، مرورگرها از سرویس هماهنگی PeerJS استفاده می‌کنند. اسم واقعی یا اطلاعات شخصی لازم نیست.</footer>
+</main>
+<script>
+'use strict';
+const PETS=[['🐱','گربه'],['🦊','روباه'],['🐰','خرگوش'],['🦄','اسب شاخ‌دار'],['🐼','پاندا'],['🐸','قورباغه']];
+const TEAMS=[['☀️','خورشید'],['🌷','لاله']], ALPH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789', TOTAL=8, LIMIT=6;
+const $=id=>document.getElementById(id), fa=n=>Number(n).toLocaleString('fa-IR'), rng=n=>Math.floor(Math.random()*n);
+function makeRound(previous,rand=rng){let a=2+rand(11),b=2+rand(11);if(previous&&a===previous.a&&b===previous.b)b=b===12?2:b+1;const answer=a*b;
+ const choices=[answer];while(choices.length<6){let x=2+rand(143);if(!choices.includes(x))choices.push(x);}for(let i=5;i>0;i--){const j=rand(i+1);[choices[i],choices[j]]=[choices[j],choices[i]];}return {a,b,choices};}
+function fresh(){return {phase:'waiting',num:0,quiz:null,winner:-1,winnerTeam:-1,score:[0,0],hero:[]};}
+function begin(s){s.num=1;s.quiz=makeRound();s.phase='round';s.winner=-1;s.winnerTeam=-1;s.score=[0,0];}
+function guess(s,team,turn,choice){if(s.phase!=='round'||turn!==s.num||!Number.isInteger(choice)||choice<0||choice>5||!(team===0||team===1))return 'skip';if(s.quiz.choices[choice]!==s.quiz.a*s.quiz.b)return 'wrong';s.score[team]++;s.winner=choice;s.winnerTeam=team;s.phase='reveal';return 'point';}
+function advance(s){if(s.num===TOTAL){s.phase='end';return;}s.num++;s.quiz=makeRound(s.quiz);s.phase='round';s.winner=-1;s.winnerTeam=-1;}
+let pet=0,team=0,mode='',peer=null,upstream=null,room='',me='',state=fresh(),generation=0,advanceTimer,connectTimer,lockUntil=0,miss=-1;
+const members=new Map(), links=new Map(), pending=new Set();
+const put=(id,t)=>{$(id).textContent=t;};
+function selector(id,items,pick,get){for(const [i,item] of items.entries()){const b=document.createElement('button');b.type='button';b.className=id==='pets'?'pet':'';b.textContent=id==='pets'?item[0]:item.join(' ');b.ariaLabel=item[1];b.setAttribute('aria-pressed',String(get()===i));b.onclick=()=>{pick(i);[...$(id).children].forEach((x,j)=>x.setAttribute('aria-pressed',String(i===j)));};$(id).append(b);}}
+selector('pets',PETS,x=>pet=x,()=>pet);selector('teams',TEAMS,x=>team=x,()=>team);
+function makeCode(){return [...crypto.getRandomValues(new Uint8Array(8))].map(x=>ALPH[x&31]).join('');}
+function cleanCode(x){return x.trim().toUpperCase();}
+function validCode(x){return x.length===8&&[...x].every(c=>ALPH.includes(c));}
+function peerRoom(x){return 'my-doll-world-stars-v1-'+x;}
+function invite(){const u=new URL(location.href);u.hash=room;return u.href;}
+function cleanHash(){try{const u=new URL(location.href);if(u.hash){u.hash='';history.replaceState(null,'',u);}}catch{}}
+function clear(){const old=peer;generation++;peer=null;upstream=null;clearTimeout(advanceTimer);clearTimeout(connectTimer);for(const c of pending)c.close();pending.clear();links.clear();members.clear();if(old)old.destroy();mode='';room='';me='';state=fresh();lockUntil=0;miss=-1;$('shareURL').hidden=true;put('notice','');}
+function busy(on){for(const id of ['host','solo','joinBtn'])$(id).disabled=on;}
+function lobby(message=''){clear();$('lobby').hidden=false;$('play').hidden=true;busy(false);put('lobbyNotice',message);}
+function play(){busy(false);$('lobby').hidden=true;$('play').hidden=false;draw();}
+function draw(){const s=state;put('sun',fa(s.score[0]));put('tulip',fa(s.score[1]));$('shareBar').hidden=mode!=='host';put('room',room);
+ const players=s.hero.map(p=>{const li=document.createElement('li');li.textContent=PETS[p.pet][0]+' '+TEAMS[p.team][0]+' '+(p.id===me?'تو':'بازیکن '+fa(p.n));return li;});$('players').replaceChildren(...players);
+ $('waiting').hidden=s.phase!=='waiting';$('start').hidden=mode==='guest';$('game').hidden=!['round','reveal'].includes(s.phase);$('ending').hidden=s.phase!=='end';$('again').hidden=mode==='guest';
+ if(s.phase==='end'){put('result',mode==='solo'?'آفرین! '+fa(s.score[0]+s.score[1])+' ستاره پیدا کردی ✨':s.score[0]===s.score[1]?'مساوی شد! ✨':'تیم '+TEAMS[s.score[0]>s.score[1]?0:1].join(' ')+' برنده شد!');return;}
+ if($('game').hidden)return;put('round','مرحلهٔ '+fa(s.num)+' از '+fa(TOTAL));put('question',fa(s.quiz.a)+' × '+fa(s.quiz.b)+' = ؟');
+ put('instruction',s.phase==='reveal'?'⭐ یک ستاره برای تیم '+TEAMS[s.winnerTeam][1]+'!':'روی ستارهٔ جواب درست بزن.');
+ const tiles=s.quiz.choices.map((value,i)=>{const b=document.createElement('button');b.className='tile'+(i===s.winner?' win':i===miss?' miss':'');b.type='button';b.disabled=s.phase!=='round';b.ariaLabel='جواب '+fa(value);const star=document.createElement('span');star.textContent='✦';star.ariaHidden='true';b.append(star,document.createTextNode(fa(value)));b.onclick=()=>choose(i);return b;});$('tiles').replaceChildren(...tiles);}
+function push(){state.hero=[...members].map(([id,p])=>({id,pet:p.pet,team:p.team,n:p.n}));draw();const msg={type:'state',state};for(const c of links.values())send(c,msg);}
+function send(c,msg){try{if(c&&c.open)c.send(msg);}catch{}}
+function profile(p){return p&&Number.isInteger(p.pet)&&p.pet>=0&&p.pet<PETS.length&&(p.team===0||p.team===1);}
+function validState(s){return s&&['waiting','round','reveal','end'].includes(s.phase)&&Array.isArray(s.score)&&s.score.length===2&&s.score.every(x=>Number.isInteger(x)&&x>=0&&x<=TOTAL)&&Array.isArray(s.hero)&&s.hero.length<=LIMIT&&s.hero.every(p=>profile(p)&&typeof p.id==='string'&&Number.isInteger(p.n))&&Number.isInteger(s.num)&&s.num>=0&&s.num<=TOTAL&&(!['round','reveal'].includes(s.phase)||(s.quiz&&[s.quiz.a,s.quiz.b].every(x=>Number.isInteger(x)&&x>=2&&x<=12)&&Array.isArray(s.quiz.choices)&&s.quiz.choices.length===6&&s.quiz.choices.every(x=>Number.isInteger(x)&&x>=1&&x<=144)&&(s.phase!=='reveal'||(s.winnerTeam===0||s.winnerTeam===1))));}
+function add(id,p){const used=new Set([...members.values()].map(x=>x.n));let n=1;while(used.has(n))n++;members.set(id,{pet:p.pet,team:p.team,n,at:0});}
+function start(){if(!['host','solo'].includes(mode))return;clearTimeout(advanceTimer);miss=-1;put('notice','');begin(state);push();}
+function assess(id,turn,choice){const p=members.get(id);if(!p||Date.now()-p.at<420)return;p.at=Date.now();const out=guess(state,p.team,turn,choice);if(out==='wrong'){if(id===me)showWrong(choice);else send(links.get(id),{type:'wrong',turn,choice});} if(out==='point'){miss=-1;put('notice','');push();advanceTimer=setTimeout(()=>{advance(state);push();},1150);}}
+function showWrong(i){miss=i;put('notice','این یکی نیست. یک ستارهٔ دیگه رو امتحان کن!');draw();}
+function choose(i){if(state.phase!=='round'||Date.now()<lockUntil)return;lockUntil=Date.now()+450;if(mode==='guest'){send(upstream,{type:'guess',turn:state.num,choice:i});}else assess(me,state.num,i);}
+function accept(c,g){if(g!==generation||mode!=='host'||pending.size>=LIMIT||c.label!=='stars-v1'){c.close();return;}pending.add(c);const id=c.peer;const joinTimer=setTimeout(()=>{if(!links.has(id))c.close();},6500);
+ c.on('data',m=>{if(g!==generation||!m||typeof m!=='object')return;if(m.type==='join'&&!links.has(id)){if(members.size>=LIMIT||!profile(m)){send(c,{type:'full'});setTimeout(()=>c.close(),200);return;}clearTimeout(joinTimer);links.set(id,c);add(id,m);push();}else if(links.get(id)===c&&m.type==='guess'){assess(id,m.turn,m.choice);}});
+ function drop(){clearTimeout(joinTimer);pending.delete(c);if(g!==generation||links.get(id)!==c)return;links.delete(id);members.delete(id);push();}
+ c.on('close',drop);c.on('error',()=>{drop();c.close();});}
+function opening(){if(typeof Peer!=='function'){put('lobbyNotice','اتصال آنلاین بارگیری نشد. صفحه رو دوباره باز کن یا تمرین تنهایی رو بزن.');return false;}busy(true);put('lobbyNotice','در حال وصل شدن…');return true;}
+function errorText(e){if(e?.type==='peer-unavailable')return 'اتاق پیدا نشد. کد رو چک کن و از میزبان بخواه صفحهٔ بازی رو باز نگه دارد.';return 'اتصال آنلاین برقرار نشد. دوباره امتحان کن یا از یک اینترنت دیگر استفاده کن.';}
+$('host').onclick=()=>{if(!opening())return;clear();mode='host';room=makeCode();const g=generation;try{peer=new Peer(peerRoom(room));}catch(e){lobby(errorText(e));return;}
+ connectTimer=setTimeout(()=>{if(g===generation)lobby(errorText());},18000);
+ peer.on('open',id=>{if(g!==generation)return;clearTimeout(connectTimer);me=id;add(me,{pet,team});play();push();});
+ peer.on('connection',c=>accept(c,g));peer.on('error',e=>{if(g===generation&&$('play').hidden)lobby(errorText(e));});
+ peer.on('disconnected',()=>{if(g===generation&&!$('play').hidden){put('notice','دعوت بازیکن تازه موقتاً قطع شد.');try{peer.reconnect();}catch{}}});};
+$('join').onsubmit=e=>{e.preventDefault();const x=cleanCode($('code').value);if(!validCode(x)){put('lobbyNotice','کد هشت‌حرفی اتاق رو وارد کن.');return;}if(!opening())return;clear();mode='guest';room=x;const g=generation;
+ try{peer=new Peer();}catch(err){lobby(errorText(err));return;}connectTimer=setTimeout(()=>{if(g===generation)lobby('اتصال به اتاق برقرار نشد. مطمئن شو میزبان هنوز توی بازیه.');},22000);
+ peer.on('open',id=>{if(g!==generation)return;me=id;const c=upstream=peer.connect(peerRoom(room),{label:'stars-v1',reliable:true,serialization:'json'});c.on('open',()=>{if(g===generation)send(c,{type:'join',pet,team});});
+ c.on('data',m=>{if(g!==generation||!m)return;if(m.type==='full'){lobby('اتاق پره. تا ۶ نفر می‌تونن بازی کنن.');return;} if(m.type==='state'&&validState(m.state)&&m.state.hero.some(p=>p.id===me)){clearTimeout(connectTimer);if(state.num!==m.state.num||m.state.phase==='reveal'){miss=-1;put('notice','');}state=m.state;play();}else if(m.type==='wrong'&&m.turn===state.num&&state.phase==='round'&&Number.isInteger(m.choice)){showWrong(m.choice);}});
+ c.on('close',()=>{if(g===generation)lobby('ارتباط با میزبان قطع شد. می‌تونی دوباره با همین کد وارد بشی.');});c.on('error',err=>{if(g===generation)lobby(errorText(err));});});
+ peer.on('error',err=>{if(g===generation&&$('play').hidden)lobby(errorText(err));});};
+$('solo').onclick=()=>{clear();mode='solo';me='solo';add(me,{pet,team});play();start();};$('start').onclick=start;$('again').onclick=start;$('leave').onclick=()=>{cleanHash();lobby();};
+$('copy').onclick=async()=>{const u=invite();try{await navigator.clipboard.writeText(u);put('notice','لینک دعوت کپی شد!');}catch{$('shareURL').hidden=false;$('shareURL').value=u;$('shareURL').select();put('notice','لینک رو کپی کن یا کد اتاق رو برای دوستت بفرست.');}};
+const initial=cleanCode(location.hash.slice(1));if(validCode(initial)){$('code').value=initial;put('lobbyNotice','شخصیت و تیم رو انتخاب کن، بعد «ورود به اتاق» رو بزن.');}
+</script></body></html>
