@@ -55,15 +55,58 @@ const friends=[['Sarah','🤖','I love your colors!'],['Dara','🧸','Want to ex
 try{const saved=JSON.parse(localStorage.getItem('myDollStyleQuest')||'{}');data={...data,...saved};}catch{}
 keys.forEach(k=>{if($(k))$(k).value=data[k]||defaults[k]});
 function save(){keys.forEach(k=>data[k]=$(k).value);try{localStorage.setItem('myDollStyleQuest',JSON.stringify(data))}catch{}$('avatarName').textContent=data.name||'My Doll';draw();}
-function oval(x,y,rx,ry,color){ctx.fillStyle=color;ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fill()}
-function draw(){ctx.clearRect(0,0,420,340);ctx.fillStyle='#fff';ctx.beginPath();ctx.ellipse(210,305,110,19,0,0,Math.PI*2);ctx.fill();const hair=data.hair||defaults.hair,skin=data.skin||defaults.skin;
-ctx.fillStyle=hair;ctx.beginPath();if(data.hairStyle==='Two buns'){ctx.arc(145,92,28,0,7);ctx.arc(275,92,28,0,7);}else if(data.hairStyle==='Short bob'){ctx.ellipse(210,128,78,78,0,0,7);}else{ctx.ellipse(210,145,84,112,0,0,7);}ctx.fill();
-oval(210,138,62,68,skin);oval(185,139,14,data.eyeShape==='Almond'?7:11,'white');oval(235,139,14,data.eyeShape==='Almond'?7:11,'white');oval(185,139,7,8,data.leftEye);oval(235,139,7,8,data.rightEye);oval(183,136,2,2,'white');oval(233,136,2,2,'white');if(data.eyeShape==='Starry'){ctx.fillStyle='#fff4a4';ctx.font='15px system-ui';ctx.fillText('✦',170,121);ctx.fillText('✦',241,121)}
-oval(168,164,10,5,'#f48dac');oval(252,164,10,5,'#f48dac');ctx.strokeStyle='#a64b70';ctx.lineWidth=3;ctx.beginPath();ctx.arc(210,164,13,0,Math.PI);ctx.stroke();
-ctx.fillStyle=data.dress;ctx.beginPath();ctx.moveTo(180,202);ctx.lineTo(240,202);ctx.lineTo(282,285);ctx.lineTo(138,285);ctx.closePath();ctx.fill();
-ctx.fillStyle=skin;ctx.fillRect(199,196,22,26);oval(154,218,12,42,skin);oval(266,218,12,42,skin);ctx.fillRect(178,279,22,35);ctx.fillRect(220,279,22,35);
-if(data.accessory==='Star crown'){ctx.fillStyle='#ffd66b';ctx.font='28px system-ui';ctx.fillText('✦',210,67)}else if(data.accessory==='Flower clip'){ctx.font='24px system-ui';ctx.fillText('🌼',270,103)}else if(data.accessory==='Bow'){ctx.font='24px system-ui';ctx.fillText('🎀',270,105)}
-ctx.textAlign='center';ctx.fillStyle='#4c2b69';ctx.font='bold 18px system-ui';ctx.fillText(data.name||'My Doll',210,330);}
+function oval(x,y,rx,ry,fill){ctx.fillStyle=fill;ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fill()}
+function grad(x,y,r,colorA,colorB){const z=ctx.createRadialGradient(x-r*.3,y-r*.35,r*.08,x,y,r);z.addColorStop(0,colorA);z.addColorStop(1,colorB);return z}
+function draw(){
+ctx.clearRect(0,0,420,340);
+const hair=data.hair||defaults.hair,skin=data.skin||defaults.skin;
+const skinLight='#f6cbb1',skinShade='#ac6c63',dress=data.dress||defaults.dress;
+ctx.save();ctx.shadowColor='#73518a40';ctx.shadowBlur=18;ctx.shadowOffsetY=10;
+const floor=ctx.createRadialGradient(210,302,10,210,302,125);floor.addColorStop(0,'#b8a5c880');floor.addColorStop(1,'#b8a5c800');oval(210,303,120,20,floor);
+ctx.restore();
+// shoulders and dress, softly shaded
+ctx.fillStyle=grad(210,245,105,'#fff4ff',dress);ctx.beginPath();ctx.moveTo(174,211);ctx.quadraticCurveTo(156,215,143,237);ctx.lineTo(124,286);ctx.quadraticCurveTo(210,307,296,286);ctx.lineTo(277,237);ctx.quadraticCurveTo(263,215,246,211);ctx.closePath();ctx.fill();
+ctx.fillStyle=skin;ctx.beginPath();ctx.moveTo(190,194);ctx.lineTo(230,194);ctx.lineTo(232,222);ctx.quadraticCurveTo(210,240,188,222);ctx.closePath();ctx.fill();
+// arms with shaded contours
+ctx.lineCap='round';ctx.strokeStyle=grad(156,247,38,skinLight,skinShade);ctx.lineWidth=19;ctx.beginPath();ctx.moveTo(160,229);ctx.quadraticCurveTo(150,248,145,273);ctx.stroke();ctx.beginPath();ctx.moveTo(260,229);ctx.quadraticCurveTo(270,248,275,273);ctx.stroke();
+ctx.fillStyle='#ffffff70';ctx.beginPath();ctx.moveTo(179,211);ctx.quadraticCurveTo(210,234,241,211);ctx.lineTo(251,223);ctx.quadraticCurveTo(210,250,169,223);ctx.closePath();ctx.fill();
+ctx.strokeStyle='#ffffff88';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(153,279);ctx.quadraticCurveTo(210,291,267,279);ctx.stroke();
+ctx.fillStyle=grad(210,138,82,skinLight,skinShade);ctx.beginPath();ctx.moveTo(151,123);ctx.bezierCurveTo(148,84,171,62,210,62);ctx.bezierCurveTo(249,62,272,86,269,128);ctx.lineTo(264,161);ctx.quadraticCurveTo(252,192,210,203);ctx.quadraticCurveTo(168,192,156,161);ctx.closePath();ctx.fill();
+// ears
+oval(151,143,11,17,skinShade);oval(152,143,6,10,skinLight);oval(269,143,11,17,skinShade);oval(268,143,6,10,skinLight);
+// hair silhouette, ponytail and twin buns
+ctx.fillStyle=grad(210,112,125,'#ffffff30',hair);
+if(data.hairStyle==='Two buns'){oval(146,78,27,30,hair);oval(274,78,27,30,hair);oval(210,124,79,83,hair)}
+else if(data.hairStyle==='Ponytail'){oval(278,143,27,68,hair);oval(210,119,77,84,hair)}
+else if(data.hairStyle==='Short bob'){oval(210,111,78,79,hair)}
+else{oval(210,146,81,109,hair)}
+// face sits above the back hair
+ctx.fillStyle=grad(205,139,75,skinLight,skin);ctx.beginPath();ctx.moveTo(154,119);ctx.bezierCurveTo(156,81,174,70,210,70);ctx.bezierCurveTo(246,70,264,86,266,119);ctx.lineTo(260,157);ctx.quadraticCurveTo(248,185,210,195);ctx.quadraticCurveTo(172,185,160,157);ctx.closePath();ctx.fill();
+// fringe and two soft side locks
+ctx.fillStyle=grad(210,91,55,'#ffffff36',hair);ctx.beginPath();ctx.moveTo(151,122);ctx.quadraticCurveTo(151,68,208,63);ctx.quadraticCurveTo(256,64,269,107);ctx.quadraticCurveTo(241,96,228,82);ctx.quadraticCurveTo(201,103,171,93);ctx.quadraticCurveTo(165,111,151,122);ctx.fill();
+ctx.fillStyle=hair;ctx.beginPath();ctx.moveTo(157,112);ctx.quadraticCurveTo(143,170,164,192);ctx.quadraticCurveTo(170,182,168,158);ctx.closePath();ctx.fill();ctx.beginPath();ctx.moveTo(263,110);ctx.quadraticCurveTo(278,170,256,192);ctx.quadraticCurveTo(250,180,252,158);ctx.closePath();ctx.fill();
+// individual glossy hair strands
+ctx.lineCap='round';for(let i=0;i<7;i++){const sx=174+i*11;ctx.strokeStyle=i%2?'#ffffff20':'#20122926';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(sx,83);ctx.quadraticCurveTo(sx-10,108,sx+(i-3)*3,132);ctx.stroke()}
+if(data.hairStyle==='Long curls'){for(const sx of [148,272]){ctx.strokeStyle='#ffffff30';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(sx,145);ctx.bezierCurveTo(sx-12,167,sx+12,178,sx,193);ctx.stroke()}}
+if(data.hairStyle==='Ponytail'){ctx.fillStyle=hair;oval(278,92,16,12,data.favorite)}
+// brows and eyes with iris depth
+ctx.lineCap='round';ctx.strokeStyle='#543a3b';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(172,121);ctx.quadraticCurveTo(185,114,197,121);ctx.moveTo(223,121);ctx.quadraticCurveTo(236,114,248,121);ctx.stroke();
+function eye(cx,color,shape){ctx.save();ctx.beginPath();if(shape==='Almond'){ctx.moveTo(cx-16,143);ctx.quadraticCurveTo(cx,128,cx+16,143);ctx.quadraticCurveTo(cx,157,cx-16,143)}else{ctx.ellipse(cx,143,15,12,0,0,Math.PI*2)}ctx.fillStyle='#fffaf8';ctx.fill();ctx.clip();ctx.fillStyle=grad(cx,143,12,'#ffffff',color);ctx.beginPath();ctx.ellipse(cx,144,9,10,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#241a32';ctx.beginPath();ctx.arc(cx,144,4.5,0,Math.PI*2);ctx.fill();oval(cx-3,140,3,3,'#fff');oval(cx+3,147,1.5,1.5,'#ffffffaa');ctx.restore();ctx.strokeStyle='#664750';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(cx-15,143);ctx.quadraticCurveTo(cx,130,cx+15,143);ctx.stroke();ctx.strokeStyle='#573d42';ctx.lineWidth=1.4;for(let q=-1;q<=1;q++){ctx.beginPath();ctx.moveTo(cx+q*8,134);ctx.lineTo(cx+q*9,130);ctx.stroke()}}
+eye(185,data.leftEye,data.eyeShape);eye(235,data.rightEye,data.eyeShape);
+// nose and softly shaded cheeks
+ctx.strokeStyle='#a96d67';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(210,145);ctx.quadraticCurveTo(205,158,210,159);ctx.stroke();oval(205,159,3,1.5,'#a96d67');oval(177,160,10,4,'#ed9d9a66');oval(243,160,10,4,'#ed9d9a66');
+// smile
+ctx.strokeStyle='#9b4f5c';ctx.lineWidth=2.2;ctx.beginPath();ctx.moveTo(201,170);ctx.quadraticCurveTo(210,178,219,170);ctx.stroke();ctx.strokeStyle='#fff4ee';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(204,171);ctx.quadraticCurveTo(210,174,216,171);ctx.stroke();
+// neckline, seams and dress folds
+ctx.strokeStyle='#d9a3d1';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(182,222);ctx.quadraticCurveTo(210,246,238,222);ctx.stroke();ctx.strokeStyle='#ffffff60';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(181,246);ctx.quadraticCurveTo(175,266,170,280);ctx.moveTo(238,246);ctx.quadraticCurveTo(246,266,251,280);ctx.stroke();
+ctx.fillStyle='#fff7';ctx.beginPath();ctx.moveTo(210,238);ctx.lineTo(204,280);ctx.lineTo(211,280);ctx.closePath();ctx.fill();
+// legs and shoes
+ctx.fillStyle=grad(187,304,34,skinLight,skin);ctx.beginPath();ctx.roundRect(184,280,17,34,6);ctx.roundRect(219,280,17,34,6);ctx.fill();oval(191,316,13,7,'#76527b');oval(229,316,13,7,'#76527b');
+if(data.accessory==='Star crown'){ctx.fillStyle='#ffd66b';ctx.font='25px system-ui';ctx.textAlign='center';ctx.fillText('✦',210,67)}
+else if(data.accessory==='Flower clip'){ctx.font='22px system-ui';ctx.textAlign='center';ctx.fillText('🌼',266,105)}
+else if(data.accessory==='Bow'){ctx.font='22px system-ui';ctx.textAlign='center';ctx.fillText('🎀',266,105)}
+ctx.textAlign='center';ctx.fillStyle='#4c2b69';ctx.font='bold 16px system-ui';ctx.fillText(data.name||'My Doll',210,336);
+}
 keys.forEach(k=>$(k).addEventListener('input',save));$('save').onclick=()=>{$('status').textContent='Saved! Your doll is ready whenever you come back.';save()};
 function scoreMe(){let s=0;for(const k of ['hairStyle','eyeShape','accessory'])if(data[k]&&data[k]!==defaults[k])s+=1;const colors=[data.hair,data.skin,data.leftEye,data.rightEye,data.dress,data.favorite];s+=new Set(colors).size;return Math.min(10,5+s);}
 function finish(){if(!timer)return;clearInterval(timer);timer=null;$('clock').textContent='✨ Time!';const mine=scoreMe(),rival=4+Math.floor(Math.random()*6);$('myScore').textContent=mine;$('rivalScore').textContent=rival;$('judge').textContent=mine>rival?'🏆 You win this style round! Your creative choices stood out!':mine===rival?'🌟 It is a tie! Both dolls have their own special style.':'🌟 '+rivals[run%rivals.length]+' wins this round. Your doll is still one of a kind!';$('status').textContent='Great job! Try a new design and challenge another robot.';$('start').disabled=false;}
