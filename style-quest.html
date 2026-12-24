@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>My Doll World · Style Quest</title>
+<style>
+:root{--plum:#4c2b69;--pink:#ef9bd7;--lilac:#f7eaff;--ink:#39244d;--blue:#dff4ff;--card:#fff;--green:#62a77b}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#fff0fb,#eaf6ff);color:var(--ink);font:16px/1.45 system-ui,sans-serif}header,main{max-width:1040px;margin:auto;padding:16px}header{display:flex;align-items:center;justify-content:space-between;gap:12px}h1{font-size:clamp(1.4rem,4vw,2.2rem);margin:.2rem 0}h2{margin:.15rem 0 .6rem}p{margin:.4rem 0}a{color:#713ea1}button,input,select{font:inherit}button{border:0;border-radius:14px;padding:11px 15px;background:#fff;color:var(--ink);box-shadow:0 3px 10px #52346b20;cursor:pointer;touch-action:manipulation}button:hover{transform:translateY(-1px)}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #7044a0;outline-offset:2px}.primary{background:#9b58c6;color:white;font-weight:750}.quiet{background:#f4e8ff}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.layout{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(280px,.88fr);gap:14px}.card{background:var(--card);border-radius:22px;padding:16px;box-shadow:0 8px 28px #643d7a14}.preview{position:relative;display:grid;place-items:center;min-height:340px;overflow:hidden;border-radius:18px;background:radial-gradient(circle at 30% 20%,#fff8c7 0 5px,transparent 6px),linear-gradient(#dff3ff,#fff2fa 70%)}canvas{width:min(100%,420px);height:auto;touch-action:none}.controls{display:grid;grid-template-columns:repeat(3,48px);gap:6px;justify-content:center;margin:10px}.controls button{padding:8px}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.fields label{display:grid;gap:4px;font-weight:650}.fields input,.fields select{width:100%;min-height:42px;padding:6px 9px;border:1px solid #e0cce9;border-radius:12px;background:white;color:var(--ink)}input[type=color]{padding:3px}.pill{border-radius:99px;padding:5px 10px;background:#f3e7ff;font-weight:700}.muted{color:#785f89}.stage{border-radius:16px;padding:14px;background:linear-gradient(135deg,#f8e8ff,#e8f7ff)}.friends{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.friend{padding:10px 6px;text-align:center;background:#f7efff;border-radius:15px;cursor:pointer}.friend b{display:block}.status{min-height:1.5em;color:#5f3b78;font-weight:650}#talk{min-height:65px;padding:12px;border-radius:14px;background:#f2fbff;margin-top:8px}#contest[hidden],#explore[hidden],#editor[hidden]{display:none}footer{padding:12px 3px;color:#775e85;font-size:.9rem}@media(max-width:720px){.layout{grid-template-columns:1fr}.preview{min-height:270px}.friends{grid-template-columns:repeat(3,1fr)}header{align-items:flex-start}}
+</style>
+</head>
+<body>
+<header><div><small>🌸 My Doll World</small><h1>Style Quest & Friends</h1></div><a href="./index.html">← Back to My Doll World</a></header>
+<main>
+<section class="layout">
+<div class="card">
+<div class="preview"><canvas id="doll" width="420" height="340" aria-label="Your doll preview"></canvas></div>
+<div class="row" style="justify-content:space-between;margin-top:10px"><span class="pill" id="modeLabel">Your own doll</span><span class="pill" id="clock">⏱ Ready</span></div>
+<div class="row" style="margin-top:10px"><button class="primary" id="start">✨ Start 30-second challenge</button><button class="quiet" id="save">💾 Save my doll</button></div>
+<p class="status" id="status" aria-live="polite">Make a doll that feels special to you. Every style can be beautiful!</p>
+</div>
+<div class="card" id="editor">
+<h2>🎨 Make your character</h2><p class="muted">Choose your own name, face, hair and outfit.</p>
+<div class="fields">
+<label>Doll name<input id="name" maxlength="18" value="My Doll"></label>
+<label>Skin tone<input id="skin" type="color" value="#e4aa8b"></label>
+<label>Hair color<input id="hair" type="color" value="#55334b"></label>
+<label>Hair style<select id="hairStyle"><option>Long curls</option><option>Short bob</option><option>Two buns</option><option>Ponytail</option></select></label>
+<label>Left eye<input id="leftEye" type="color" value="#7d59c4"></label>
+<label>Right eye<input id="rightEye" type="color" value="#7d59c4"></label>
+<label>Eye shape<select id="eyeShape"><option>Round</option><option>Almond</option><option>Starry</option></select></label>
+<label>Dress color<input id="dress" type="color" value="#ed8acb"></label>
+<label>Accessory<select id="accessory"><option>Star crown</option><option>Flower clip</option><option>Bow</option><option>No accessory</option></select></label>
+<label>Favorite color<input id="favorite" type="color" value="#8ac7eb"></label>
+</div>
+</div>
+</section>
+<section class="card" style="margin-top:14px" id="contest" hidden>
+<h2>🤖 Doll Design Showdown</h2><p id="roundText">You and your robot rival are creating dolls at the same time!</p>
+<div class="stage"><div class="row"><span class="pill">Your score: <b id="myScore">0</b></span><span class="pill" id="rivalBadge">Rival</span><span class="pill">Rival score: <b id="rivalScore">0</b></span></div><p id="judge">The judge celebrates creativity, color choices, and details.</p></div>
+</section>
+<section class="card" style="margin-top:14px" id="explore">
+<h2>🗺️ Walk around and meet friends</h2><p>Use the arrows to explore. Walk up to a friend and tap their name to chat.</p>
+<div class="stage" style="min-height:130px"><div class="row"><span class="pill" id="place">📍 Style Plaza</span><span class="pill">You: <b id="avatarName">My Doll</b></span></div>
+<div class="controls"><span></span><button data-step="0,-1" aria-label="Walk up">▲</button><span></span><button data-step="-1,0" aria-label="Walk left">◀</button><button data-step="0,1" aria-label="Walk down">▼</button><button data-step="1,0" aria-label="Walk right">▶</button></div>
+<div class="friends" id="friends"></div><div id="talk" aria-live="polite">Your friends are waiting at the plaza. Say hello!</div></div>
+</section>
+<footer>Your doll is saved in this browser. You can change the design any time.</footer>
+</main>
+<script>
+(()=>{'use strict';const $=id=>document.getElementById(id),canvas=$('doll'),ctx=canvas.getContext('2d');
+const keys=['name','skin','hair','hairStyle','leftEye','rightEye','eyeShape','dress','accessory','favorite'];
+const defaults={name:'My Doll',skin:'#e4aa8b',hair:'#55334b',hairStyle:'Long curls',leftEye:'#7d59c4',rightEye:'#7d59c4',eyeShape:'Round',dress:'#ed8acb',accessory:'Star crown',favorite:'#8ac7eb'};
+let data={...defaults},pos={x:1,y:1},seconds=0,timer=null,run=0;const rivals=['Sarah','Dara','Mina','Lina','Nora','Maya','Raya','Tara'];
+const friends=[['Sarah','🤖','I love your colors!'],['Dara','🧸','Want to explore the plaza together?'],['Mina','👧','Your doll has such a fun style!']];
+try{const saved=JSON.parse(localStorage.getItem('myDollStyleQuest')||'{}');data={...data,...saved};}catch{}
+keys.forEach(k=>{if($(k))$(k).value=data[k]||defaults[k]});
+function save(){keys.forEach(k=>data[k]=$(k).value);try{localStorage.setItem('myDollStyleQuest',JSON.stringify(data))}catch{}$('avatarName').textContent=data.name||'My Doll';draw();}
+function oval(x,y,rx,ry,color){ctx.fillStyle=color;ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fill()}
+function draw(){ctx.clearRect(0,0,420,340);ctx.fillStyle='#fff';ctx.beginPath();ctx.ellipse(210,305,110,19,0,0,Math.PI*2);ctx.fill();const hair=data.hair||defaults.hair,skin=data.skin||defaults.skin;
+ctx.fillStyle=hair;ctx.beginPath();if(data.hairStyle==='Two buns'){ctx.arc(145,92,28,0,7);ctx.arc(275,92,28,0,7);}else if(data.hairStyle==='Short bob'){ctx.ellipse(210,128,78,78,0,0,7);}else{ctx.ellipse(210,145,84,112,0,0,7);}ctx.fill();
+oval(210,138,62,68,skin);oval(185,139,14,data.eyeShape==='Almond'?7:11,'white');oval(235,139,14,data.eyeShape==='Almond'?7:11,'white');oval(185,139,7,8,data.leftEye);oval(235,139,7,8,data.rightEye);oval(183,136,2,2,'white');oval(233,136,2,2,'white');if(data.eyeShape==='Starry'){ctx.fillStyle='#fff4a4';ctx.font='15px system-ui';ctx.fillText('✦',170,121);ctx.fillText('✦',241,121)}
+oval(168,164,10,5,'#f48dac');oval(252,164,10,5,'#f48dac');ctx.strokeStyle='#a64b70';ctx.lineWidth=3;ctx.beginPath();ctx.arc(210,164,13,0,Math.PI);ctx.stroke();
+ctx.fillStyle=data.dress;ctx.beginPath();ctx.moveTo(180,202);ctx.lineTo(240,202);ctx.lineTo(282,285);ctx.lineTo(138,285);ctx.closePath();ctx.fill();
+ctx.fillStyle=skin;ctx.fillRect(199,196,22,26);oval(154,218,12,42,skin);oval(266,218,12,42,skin);ctx.fillRect(178,279,22,35);ctx.fillRect(220,279,22,35);
+if(data.accessory==='Star crown'){ctx.fillStyle='#ffd66b';ctx.font='28px system-ui';ctx.fillText('✦',210,67)}else if(data.accessory==='Flower clip'){ctx.font='24px system-ui';ctx.fillText('🌼',270,103)}else if(data.accessory==='Bow'){ctx.font='24px system-ui';ctx.fillText('🎀',270,105)}
+ctx.textAlign='center';ctx.fillStyle='#4c2b69';ctx.font='bold 18px system-ui';ctx.fillText(data.name||'My Doll',210,330);}
+keys.forEach(k=>$(k).addEventListener('input',save));$('save').onclick=()=>{$('status').textContent='Saved! Your doll is ready whenever you come back.';save()};
+function scoreMe(){let s=0;for(const k of ['hairStyle','eyeShape','accessory'])if(data[k]&&data[k]!==defaults[k])s+=1;const colors=[data.hair,data.skin,data.leftEye,data.rightEye,data.dress,data.favorite];s+=new Set(colors).size;return Math.min(10,5+s);}
+function finish(){if(!timer)return;clearInterval(timer);timer=null;$('clock').textContent='✨ Time!';const mine=scoreMe(),rival=4+Math.floor(Math.random()*6);$('myScore').textContent=mine;$('rivalScore').textContent=rival;$('judge').textContent=mine>rival?'🏆 You win this style round! Your creative choices stood out!':mine===rival?'🌟 It is a tie! Both dolls have their own special style.':'🌟 '+rivals[run%rivals.length]+' wins this round. Your doll is still one of a kind!';$('status').textContent='Great job! Try a new design and challenge another robot.';$('start').disabled=false;}
+$('start').onclick=()=>{if(timer)return;run++;const rival=rivals[(run-1)%rivals.length];seconds=30;$('contest').hidden=false;$('roundText').textContent='Make your favorite doll details before the timer ends. The judge looks for color harmony, eye details and accessories.';$('rivalBadge').textContent='🤖 Rival: '+rival;$('clock').textContent='⏱ 30s';$('start').disabled=true;$('status').textContent='Challenge started! Change your doll while the clock is running.';let scoreTimer=Date.now();timer=setInterval(()=>{seconds--;const left=Math.max(0,seconds);$('clock').textContent='⏱ '+left+'s';if(left<=0)finish()},1000);};
+function updateWalk(){const spots=['Style Plaza','Doll Garden','Robot Café','Star Bridge','Friend Park'];const n=(pos.x*2+pos.y+spots.length*10)%spots.length;$('place').textContent='📍 '+spots[n];}
+document.querySelectorAll('[data-step]').forEach(b=>{b.onclick=()=>{const [dx,dy]=b.dataset.step.split(',').map(Number);pos.x=(pos.x+dx+7)%7;pos.y=(pos.y+dy+7)%7;updateWalk();$('talk').textContent='You walked to '+$('place').textContent.slice(2)+'. Tap a friend below to say hello!';};});
+friends.forEach(([name,icon,line])=>{const b=document.createElement('button');b.className='friend';b.innerHTML='<span style="font-size:25px">'+icon+'</span><b>'+name+'</b><small>Tap to talk</small>';b.onclick=()=>{$('talk').textContent=name+': “'+line+'”';};$('friends').append(b);});
+$('avatarName').textContent=data.name||'My Doll';draw();updateWalk();
+})();
+</script>
+</body></html>
